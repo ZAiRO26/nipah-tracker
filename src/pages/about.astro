@@ -1,264 +1,229 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const aboutSchema = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		headline: "About Nipah Virus (NiV): 2026 Outbreaks, Transmission & Official Sources",
+		url: "https://nipahtracker.online/about/",
+		datePublished: "2026-02-02",
+		dateModified: "2026-12-09",
+		author: {
+			"@type": "Organization",
+			name: "Krinok Technologies",
+			url: "https://nipahtracker.online",
+		},
+		publisher: {
+			"@type": "Organization",
+			name: "Krinok Technologies",
+			logo: {
+				"@type": "ImageObject",
+				url: "https://nipahtracker.online/favicon.svg",
+			},
+		},
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Home", item: "https://nipahtracker.online/" },
+			{ "@type": "ListItem", position: 2, name: "About & Methodology", item: "https://nipahtracker.online/about/" },
+		],
+	},
+];
 ---
 
-<Layout title="About Nipah Virus | NiV-Tracker">
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <h1 class="text-3xl font-bold text-slate-900 mb-6">
-            About Nipah Virus (NiV)
-        </h1>
+<Layout
+	title="About Nipah Virus (NiV) | 2026 Outbreak History, Sources & FAQ"
+	description="Complete 2026 epidemiological guide to Nipah virus (NiV): Telangana, Kerala, West Bengal, and Bangladesh outbreaks, ICMR-NIV bat surveillance, WHO/CDC sources, and FAQs."
+	structuredData={aboutSchema}
+>
+	<article class="max-w-4xl mx-auto py-4">
+		<header class="mb-8">
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+				About Nipah Virus (NiV) &amp; Surveillance Methodology
+			</h1>
+			<p class="text-lg text-slate-600 leading-relaxed">
+				Nipah virus (NiV) is a biosafety level-4 (BSL-4) zoonotic henipavirus transmitted from fruit bats (<em>Pteropus</em> genus) to humans through contaminated food, intermediate animals, or close person-to-person contact.
+			</p>
+		</header>
 
-        <div class="prose prose-slate max-w-none">
-            <p class="lead text-xl text-slate-600 mb-8">
-                Nipah virus (NiV) is a zoonotic virus (transmitted from animals
-                to humans) and can also be transmitted through contaminated food
-                or directly between people. It causes a range of illnesses from
-                asymptomatic (subclinical) infection to acute respiratory
-                illness and fatal encephalitis.
-            </p>
+		<section class="bg-cyan-50 border-l-4 border-cyan-600 p-6 mb-8 rounded-r-xl">
+			<h2 class="text-cyan-950 font-bold text-lg mb-2">
+				2026 Outbreak Summary (India &amp; Bangladesh)
+			</h2>
+			<ul class="space-y-2 text-sm text-cyan-950">
+				<li>
+					<strong>December 2026 — Telangana (Jagtial &amp; Karimnagar):</strong> Telangana reported its first-ever Nipah cluster linked to contaminated palm toddy (2 confirmed positives, 2 confirmed deaths, 2 suspected deaths under review, ~400 contacts quarantined, NJORT &amp; mobile BSL-3 deployed).
+				</li>
+				<li>
+					<strong>June 2026 — Kerala (Kozhikode):</strong> One laboratory-confirmed case with neurological symptoms; 104+ contacts placed under surveillance (WHO DON June 25, 2026).
+				</li>
+				<li>
+					<strong>February 2026 — Bangladesh (Rajshahi Division):</strong> One confirmed fatal case linked to raw date palm sap; 35 traced contacts tested negative (WHO DON Feb 6, 2026).
+				</li>
+				<li>
+					<strong>January 2026 — West Bengal (Barasat, North 24 Parganas):</strong> Two laboratory-confirmed cases among hospital healthcare workers; 190+ contacts tested negative (WHO DON593).
+				</li>
+				<li>
+					<strong>2026 ICMR-NIV Bat Surveillance:</strong> Serological and RNA evidence of Nipah circulation detected in <em>Pteropus</em> bats in Uttar Pradesh, Maharashtra, and Goa without human spillover.
+				</li>
+			</ul>
+		</section>
 
-            <div
-                class="bg-blue-50 border-l-4 border-blue-500 p-6 mb-8 rounded-r-xl"
-            >
-                <h3 class="text-blue-900 font-bold text-lg mb-2">
-                    2026 Outbreak Status (West Bengal)
-                </h3>
-                <p class="text-blue-800">
-                    On <strong>26 January 2026</strong>, WHO reported two
-                    laboratory-confirmed cases in <strong
-                        >Barasat, North 24 Parganas</strong
-                    >. Both patients are healthcare workers. Immediate contact
-                    tracing of over 190 individuals has returned <strong
-                        >negative</strong
-                    > results so far. This marks the third recorded outbreak in West
-                    Bengal (following Siliguri 2001 and Nadia 2007).
-                </p>
-                <p class="text-sm text-blue-700 mt-2 font-medium">
-                    Source: WHO Disease Outbreak News (DON593)
-                </p>
-            </div>
+		<div class="grid md:grid-cols-2 gap-6 mb-10">
+			<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+				<h2 class="font-bold text-slate-900 mb-3 text-lg">Transmission Vectors</h2>
+				<ul class="space-y-2.5 text-sm text-slate-700">
+					<li><strong>Foodborne Spillover:</strong> Raw date palm sap, unboiled palm toddy, or fruits bitten by infected fruit bats.</li>
+					<li><strong>Animal-to-Human:</strong> Direct contact with bodily secretions of infected fruit bats or domestic pigs.</li>
+					<li><strong>Human-to-Human:</strong> Close unprotected contact with respiratory droplets, blood, or urine of infected patients (notably caregivers &amp; hospital staff).</li>
+				</ul>
+			</div>
 
-            <div class="grid md:grid-cols-2 gap-8 mb-12">
-                <div
-                    class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm"
-                >
-                    <h3 class="font-bold text-slate-900 mb-3 text-lg">
-                        Transmission
-                    </h3>
-                    <ul class="space-y-2 text-slate-600">
-                        <li>
-                            🦇 <strong>Animal-to-Human:</strong> Contact with infected
-                            bats, pigs, or their fluids.
-                        </li>
-                        <li>
-                            🍎 <strong>Foodborne:</strong> Consuming raw date palm
-                            sap or fruits bitten by bats.
-                        </li>
-                        <li>
-                            🤝 <strong>Human-to-Human:</strong> Close contact with
-                            infected persons (especially caregivers).
-                        </li>
-                    </ul>
-                </div>
+			<div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+				<h2 class="font-bold text-slate-900 mb-3 text-lg">Key Clinical Metrics</h2>
+				<ul class="space-y-2.5 text-sm text-slate-700">
+					<li><strong>Incubation Period:</strong> 4 to 14 days (up to 45 days documented).</li>
+					<li><strong>Case Fatality Rate (CFR):</strong> 40% to 75% across outbreaks (WHO).</li>
+					<li><strong>Diagnostics:</strong> RT-PCR from throat/nasal swabs, CSF, urine; ELISA antibody testing at BSL-3/BSL-4 labs (e.g., NIV Pune).</li>
+					<li><strong>Treatment:</strong> No licensed vaccine or antiviral yet; intensive supportive care and strict barrier nursing.</li>
+				</ul>
+			</div>
+		</div>
 
-                <div
-                    class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm"
-                >
-                    <h3 class="font-bold text-slate-900 mb-3 text-lg">
-                        Key Facts
-                    </h3>
-                    <ul class="space-y-2 text-slate-600">
-                        <li>
-                            <strong>Incubation:</strong> 4 to 14 days (up to 45 days
-                            reported).
-                        </li>
-                        <li>
-                            <strong>Mortality Rate:</strong> 40% to 75% (varies by
-                            outbreak).
-                        </li>
-                        <li>
-                            <strong>Treatment:</strong> No licensed vaccine. Intensive
-                            supportive care only.
-                        </li>
-                    </ul>
-                </div>
-            </div>
+		<section class="mb-10 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+			<div class="p-5 border-b border-slate-200 bg-slate-50">
+				<h2 class="text-xl font-bold text-slate-900">Recorded Nipah Outbreaks in India &amp; Region (2001–2026)</h2>
+			</div>
+			<div class="overflow-x-auto">
+				<table class="w-full text-left border-collapse text-sm">
+					<thead>
+						<tr class="border-b border-slate-200 bg-slate-50/70 text-xs font-bold uppercase text-slate-600">
+							<th class="py-3 px-4">Year</th>
+							<th class="py-3 px-4">Location</th>
+							<th class="py-3 px-4">Cases</th>
+							<th class="py-3 px-4">Deaths</th>
+							<th class="py-3 px-4">Key Epidemiological Note</th>
+						</tr>
+					</thead>
+					<tbody class="divide-y divide-slate-200 text-slate-700">
+						<tr>
+							<td class="py-3 px-4 font-bold">2026 (Dec)</td>
+							<td class="py-3 px-4 font-semibold">Jagtial &amp; Karimnagar, Telangana</td>
+							<td class="py-3 px-4">2 confirmed (+2 suspected)</td>
+							<td class="py-3 px-4">2 confirmed (+2 suspected)</td>
+							<td class="py-3 px-4">First Telangana outbreak; linked to palm toddy.</td>
+						</tr>
+						<tr>
+							<td class="py-3 px-4 font-bold">2026 (Jun)</td>
+							<td class="py-3 px-4 font-semibold">Kozhikode, Kerala</td>
+							<td class="py-3 px-4">1</td>
+							<td class="py-3 px-4">0</td>
+							<td class="py-3 px-4">104+ contacts monitored; contained locally.</td>
+						</tr>
+						<tr>
+							<td class="py-3 px-4 font-bold">2026 (Feb)</td>
+							<td class="py-3 px-4 font-semibold">Rajshahi Division, Bangladesh</td>
+							<td class="py-3 px-4">1</td>
+							<td class="py-3 px-4">1</td>
+							<td class="py-3 px-4">Raw date palm sap consumption; 35 contacts negative.</td>
+						</tr>
+						<tr>
+							<td class="py-3 px-4 font-bold">2026 (Jan)</td>
+							<td class="py-3 px-4 font-semibold">Barasat, West Bengal</td>
+							<td class="py-3 px-4">2</td>
+							<td class="py-3 px-4">0</td>
+							<td class="py-3 px-4">Healthcare worker cluster (WHO DON593).</td>
+						</tr>
+						<tr>
+							<td class="py-3 px-4 font-bold">2018–2025</td>
+							<td class="py-3 px-4 font-semibold">Kozhikode &amp; Malappuram, Kerala</td>
+							<td class="py-3 px-4">30+</td>
+							<td class="py-3 px-4">24+</td>
+							<td class="py-3 px-4">Recurring spillover outbreaks (including 2018 17-death cluster).</td>
+						</tr>
+						<tr>
+							<td class="py-3 px-4 font-bold">2007</td>
+							<td class="py-3 px-4 font-semibold">Nadia, West Bengal</td>
+							<td class="py-3 px-4">5</td>
+							<td class="py-3 px-4">5</td>
+							<td class="py-3 px-4">100% CFR cluster linked to raw palm sap.</td>
+						</tr>
+						<tr>
+							<td class="py-3 px-4 font-bold">2001</td>
+							<td class="py-3 px-4 font-semibold">Siliguri, West Bengal</td>
+							<td class="py-3 px-4">66</td>
+							<td class="py-3 px-4">45</td>
+							<td class="py-3 px-4">Hospital-amplified outbreak; first recorded in India.</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
 
-            <h2 class="text-2xl font-bold text-slate-900 mb-4">
-                History in India
-            </h2>
-            <p class="text-slate-600 mb-4">
-                India has experienced past outbreaks, primarily in West Bengal
-                and Kerala. The virus is known for its high case fatality rate
-                and ability to spread in hospital settings if strict infection
-                control is not maintained.
-            </p>
-            <ul class="list-disc list-inside text-slate-600 space-y-2 pl-4">
-                <li><strong>2001 (Siliguri):</strong> 66 cases, 45 deaths.</li>
-                <li><strong>2007 (Nadia):</strong> 5 cases, 5 deaths.</li>
-                <li>
-                    <strong>2018 (Kerala):</strong> 17 deaths, contained effectively.
-                </li>
-                <li>
-                    <strong>2026 (Current):</strong> 2 confirmed cases in West Bengal.
-                    Contacts testing negative (Jan 2026).
-                </li>
-            </ul>
+		<section class="p-6 bg-slate-100 rounded-xl border border-slate-200 mb-10">
+			<h2 class="text-xl font-bold text-slate-900 mb-2">Official Sources &amp; Verification</h2>
+			<p class="text-slate-600 mb-4 text-sm">
+				NiV-Tracker ingests and cross-verifies data directly from official public health portals and peer-reviewed repositories:
+			</p>
+			<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+				<a href="https://www.who.int/news-room/fact-sheets/detail/nipah-virus" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-slate-200 hover:border-cyan-500 hover:text-cyan-800 transition-colors min-h-[44px]">
+					<span class="font-bold text-sm">WHO Nipah Fact Sheet</span>
+					<span aria-hidden="true">&nearr;</span>
+				</a>
+				<a href="https://www.cdc.gov/nipah/index.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-slate-200 hover:border-cyan-500 hover:text-cyan-800 transition-colors min-h-[44px]">
+					<span class="font-bold text-sm">US CDC Nipah Hub</span>
+					<span aria-hidden="true">&nearr;</span>
+				</a>
+				<a href="https://ncdc.mohfw.gov.in/nipah-virus-guidelines/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-slate-200 hover:border-cyan-500 hover:text-cyan-800 transition-colors min-h-[44px]">
+					<span class="font-bold text-sm">NCDC India Guidelines</span>
+					<span aria-hidden="true">&nearr;</span>
+				</a>
+				<a href="https://dhs.kerala.gov.in/wp-content/uploads/2020/06/nipahcell_02062018.pdf" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-slate-200 hover:border-cyan-500 hover:text-cyan-800 transition-colors min-h-[44px]">
+					<span class="font-bold text-sm">Kerala DHS Protocol</span>
+					<span aria-hidden="true">&nearr;</span>
+				</a>
+				<a href="https://reliefweb.int/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-slate-200 hover:border-cyan-500 hover:text-cyan-800 transition-colors min-h-[44px]">
+					<span class="font-bold text-sm">UN ReliefWeb Sitreps</span>
+					<span aria-hidden="true">&nearr;</span>
+				</a>
+				<a href="https://pubmed.ncbi.nlm.nih.gov/31132674/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-3.5 bg-white rounded-lg border border-slate-200 hover:border-cyan-500 hover:text-cyan-800 transition-colors min-h-[44px]">
+					<span class="font-bold text-sm">NIH Research (CFR Study)</span>
+					<span aria-hidden="true">&nearr;</span>
+				</a>
+			</div>
+		</section>
 
-            <div
-                class="mt-12 p-6 bg-slate-100 rounded-xl border border-slate-200"
-            >
-                <h2 class="text-xl font-bold text-slate-900 mb-4">
-                    Official Sources & Verification
-                </h2>
-                <p class="text-slate-600 mb-4 text-sm">
-                    Always rely on official health organizations for critical
-                    updates. Click below to verify data direct from source:
-                </p>
-                <div class="grid sm:grid-cols-2 gap-4">
-                    <a
-                        href="https://www.who.int/news-room/fact-sheets/detail/nipah-virus"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors group"
-                    >
-                        <span class="font-bold text-sm">WHO Fact Sheet</span>
-                        <svg
-                            class="w-4 h-4 ml-auto text-slate-400 group-hover:text-blue-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                            ></path></svg
-                        >
-                    </a>
-                    <a
-                        href="https://www.cdc.gov/nipah/index.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors group"
-                    >
-                        <span class="font-bold text-sm">CDC Nipah Hub</span>
-                        <svg
-                            class="w-4 h-4 ml-auto text-slate-400 group-hover:text-blue-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                            ></path></svg
-                        >
-                    </a>
-                    <a
-                        href="https://dhs.kerala.gov.in/wp-content/uploads/2020/06/nipahcell_02062018.pdf"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors group"
-                    >
-                        <span class="font-bold text-sm"
-                            >Kerala DHS Guidelines</span
-                        >
-                        <svg
-                            class="w-4 h-4 ml-auto text-slate-400 group-hover:text-blue-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                            ></path></svg
-                        >
-                    </a>
-                    <a
-                        href="https://ncdc.mohfw.gov.in/nipah-virus-guidelines/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors group"
-                    >
-                        <svg
-                            class="w-4 h-4 ml-auto text-slate-400 group-hover:text-blue-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                            ></path></svg
-                        >
-                    </a>
-                    <a
-                        href="https://pubmed.ncbi.nlm.nih.gov/31132674/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="flex items-center p-3 bg-white rounded-lg border border-slate-200 hover:border-blue-500 hover:text-blue-600 transition-colors group"
-                    >
-                        <span class="font-bold text-sm"
-                            >NIH Research (CFR Study)</span
-                        >
-                        <svg
-                            class="w-4 h-4 ml-auto text-slate-400 group-hover:text-blue-500"
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            ><path
-                                stroke-linecap="round"
-                                stroke-linejoin="round"
-                                stroke-width="2"
-                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                            ></path></svg
-                        >
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <section class="mt-12 mb-8">
-            <h2 class="text-2xl font-bold mb-4">Frequently Asked Questions</h2>
-            <div class="space-y-4">
-                <div>
-                    <h3 class="font-semibold text-lg">
-                        Is there a Nipah Virus outbreak in 2026?
-                    </h3>
-                    <p class="text-slate-600">
-                        Yes. As of early 2026, confirmed cases have been
-                        reported in West Bengal, India. Authorities are
-                        monitoring the situation closely.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-lg">
-                        How is Nipah Virus transmitted?
-                    </h3>
-                    <p class="text-slate-600">
-                        NiV spreads through direct contact with infected bats,
-                        pigs, or contaminated food (like raw date palm sap), and
-                        human-to-human via body fluids.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="font-semibold text-lg">
-                        Where can I see the live map?
-                    </h3>
-                    <p class="text-slate-600">
-                        You can view the real-time infection map on the <a
-                            href="/"
-                            class="text-blue-600 underline"
-                            >NipahTracker.online home page</a
-                        >.
-                    </p>
-                </div>
-            </div>
-        </section>
-    </main>
+		<section class="space-y-4">
+			<h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+			<div class="grid gap-4">
+				<div class="p-5 bg-white rounded-xl border border-slate-200">
+					<h3 class="font-bold text-base text-slate-900 mb-1">Is there a Nipah virus outbreak in India in 2026?</h3>
+					<p class="text-sm text-slate-700 leading-relaxed">
+						Yes. India confirmed cases in Barasat, West Bengal (January 2026), Kozhikode, Kerala (June 2026), and Jagtial, Telangana (December 2026). Containment and contact tracing are active under state health departments and MoHFW/NCDC.
+					</p>
+				</div>
+				<div class="p-5 bg-white rounded-xl border border-slate-200">
+					<h3 class="font-bold text-base text-slate-900 mb-1">What are the early symptoms of Nipah virus infection?</h3>
+					<p class="text-sm text-slate-700 leading-relaxed">
+						Early symptoms appear 4–14 days after exposure and include high fever, headache, body aches, vomiting, and sore throat, which can progress rapidly to drowsiness, confusion, encephalitis, or acute respiratory distress.
+					</p>
+				</div>
+				<div class="p-5 bg-white rounded-xl border border-slate-200">
+					<h3 class="font-bold text-base text-slate-900 mb-1">Is there a vaccine or specific cure for Nipah virus?</h3>
+					<p class="text-sm text-slate-700 leading-relaxed">
+						There is currently no widely licensed vaccine or specific antiviral cure for Nipah virus. Early detection, intensive supportive care, and strict infection prevention control significantly improve survival outcomes.
+					</p>
+				</div>
+				<div class="p-5 bg-white rounded-xl border border-slate-200">
+					<h3 class="font-bold text-base text-slate-900 mb-1">How does NiV-Tracker verify case numbers?</h3>
+					<p class="text-sm text-slate-700 leading-relaxed">
+						Every entry on the home dashboard and live map is filtered strictly to Nipah-specific reports from WHO Disease Outbreak News, ReliefWeb, CDC, CIDRAP, and verified state/national health advisories, separating lab-confirmed events from suspected investigations.
+					</p>
+				</div>
+			</div>
+		</section>
+	</article>
 </Layout>

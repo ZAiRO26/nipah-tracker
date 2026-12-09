@@ -2,31 +2,73 @@
 export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import MapView from '../components/MapView';
+import { getActiveOutbreakEvents } from '../lib/db';
+
+const events = await getActiveOutbreakEvents(50);
+
+const trackerSchema = {
+	"@context": "https://schema.org",
+	"@type": "BreadcrumbList",
+	itemListElement: [
+		{ "@type": "ListItem", position: 1, name: "Home", item: "https://nipahtracker.online/" },
+		{ "@type": "ListItem", position: 2, name: "Outbreak Map Tracker", item: "https://nipahtracker.online/tracker/" },
+	],
+};
 ---
 
-<Layout title="Outbreak Tracker | NiV-Tracker">
+<Layout
+	title="Live Nipah Virus Outbreak Map 2026 | India & Global Tracker"
+	description="Interactive 2026 Nipah virus outbreak map plotting confirmed clusters in Telangana (Jagtial), Kerala (Kozhikode), West Bengal (Barasat), and Bangladesh (Rajshahi), plus ICMR bat surveillance zones."
+	structuredData={trackerSchema}
+>
 	<div class="mb-6">
-        <h1 class="text-2xl font-bold text-slate-900">Outbreak Tracker</h1>
-        <p class="text-slate-600">Real-time map of confirmed and suspected clusters.</p>
-    </div>
+		<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Live 3D Globe &amp; Nipah Outbreak Map</h1>
+		<p class="text-slate-600 mt-1 text-sm sm:text-base">
+			Interactive 3D Globe and 2D geographic tracker of 2026 confirmed clusters, suspected investigations, historical outbreaks (1998–2025), and ICMR-NIV <em>Pteropus</em> bat surveillance zones.
+		</p>
+	</div>
 
-    <!-- client:only="react" is crucial for Leaflet to work in Astro -->
-    <MapView client:only="react" />
+	<MapView client:only="react" initialEvents={events} />
 
-    <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div class="p-4 bg-red-50 border border-red-100 rounded-lg flex items-start gap-4">
-            <div class="w-4 h-4 rounded-full bg-red-600 mt-1 shrink-0"></div>
-            <div>
-                <h3 class="font-semibold text-red-900">Active Clusters</h3>
-                <p class="text-sm text-red-800">Red zones indicate areas with confirmed human-to-human transmission. Avoid non-essential travel.</p>
-            </div>
-        </div>
-        <div class="p-4 bg-orange-50 border border-orange-100 rounded-lg flex items-start gap-4">
-            <div class="w-4 h-4 rounded-full bg-orange-500 mt-1 shrink-0"></div>
-            <div>
-                <h3 class="font-semibold text-orange-900">Surveillance Zones</h3>
-                <p class="text-sm text-orange-800">Orange zones are under active contact tracing. Use mask and maintain hygiene.</p>
-            </div>
-        </div>
-    </div>
+	<section aria-label="Map Legend" class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+		<div class="p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+			<div class="w-4 h-4 rounded-full bg-red-600 mt-1 shrink-0" aria-hidden="true"></div>
+			<div>
+				<h2 class="font-bold text-red-950 text-sm">Confirmed 2026 Clusters</h2>
+				<p class="text-xs text-red-900 mt-1">Laboratory-confirmed NiV cases (Jagtial, Kozhikode, Barasat, Rajshahi). Active containment and contact tracing protocols.</p>
+			</div>
+		</div>
+		<div class="p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3">
+			<div class="w-4 h-4 rounded-full bg-amber-600 mt-1 shrink-0" aria-hidden="true"></div>
+			<div>
+				<h2 class="font-bold text-amber-950 text-sm">Suspected / Under Review</h2>
+				<p class="text-xs text-amber-900 mt-1">Linked clinical cases or neighboring district alerts undergoing ICMR-NIV confirmatory testing.</p>
+			</div>
+		</div>
+		<div class="p-4 bg-cyan-50 border border-cyan-200 rounded-xl flex items-start gap-3">
+			<div class="w-4 h-4 rounded-full bg-cyan-600 mt-1 shrink-0" aria-hidden="true"></div>
+			<div>
+				<h2 class="font-bold text-cyan-950 text-sm">ICMR Bat Surveillance Zones</h2>
+				<p class="text-xs text-cyan-900 mt-1">2026 serosurvey findings in <em>Pteropus</em> fruit bats (UP, Maharashtra, Goa) without human spillover.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Server-rendered crawlable cluster summary for search engines & AI assistants -->
+	<section aria-label="Mapped Cluster Summary" class="mt-8 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+		<h2 class="text-base font-bold text-slate-900 mb-3">Mapped 2026 Outbreak Coordinates &amp; Counts</h2>
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+			{events.map((ev) => (
+				<div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+					<div class="font-bold text-slate-900">{ev.location}</div>
+					<div class="text-xs text-slate-600 mt-1">
+						Status: <strong>{ev.status}</strong> · Cases: <strong>{ev.cases}</strong> · Deaths: <strong>{ev.deaths}</strong>
+					</div>
+					{ev.contacts_traced ? (
+						<div class="text-xs text-cyan-800 mt-0.5">Contacts traced: {ev.contacts_traced}+</div>
+					) : null}
+				</div>
+			))}
+		</div>
+	</section>
 </Layout>

@@ -2,8 +2,10 @@ import { OutbreakStatus, type OutbreakEvent, type Stats } from "../types";
 
 export const MOCK_STATS: Stats = {
     totalCases: 12,
+    suspectedCases: 1,
     totalDeaths: 4,
-    activeClusters: 1,
+    activeClusters: 3,
+    contactsTraced: 150,
     lastUpdated: new Date().toISOString()
 };
 

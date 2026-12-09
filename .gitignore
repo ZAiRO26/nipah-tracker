@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # Local Netlify folder
 .netlify
+
+# Scratch logs and database dumps
+build_output.log
+db_dump.json
+db_dump.txt
+news_dump.json

@@ -1,0 +1,88 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SymptomChecker from '../components/SymptomChecker';
+
+const symptomsSchema = [
+	{
+		'@context': 'https://schema.org',
+		'@type': 'MedicalWebPage',
+		name: 'Nipah Virus Symptoms, Incubation Period, Diagnosis & Treatment (2026)',
+		url: 'https://nipahtracker.online/symptoms/',
+		dateModified: '2026-12-09',
+		description:
+			'Clinical guide to Nipah virus (NiV) symptoms, 4-14 day incubation timeline, acute encephalitis signs, diagnostic RT-PCR testing, and supportive care.',
+	},
+	{
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: [
+			{ '@type': 'ListItem', position: 1, name: 'Home', item: 'https://nipahtracker.online/' },
+			{ '@type': 'ListItem', position: 2, name: 'Safety Hub', item: 'https://nipahtracker.online/safety/' },
+			{ '@type': 'ListItem', position: 3, name: 'Symptoms & Treatment', item: 'https://nipahtracker.online/symptoms/' },
+		],
+	},
+];
+---
+
+<Layout
+	title="Nipah Virus Symptoms, Incubation & Treatment | Clinical Guide 2026"
+	description="Complete guide to Nipah virus (NiV) symptoms, 4-14 day incubation period, brain encephalitis warning signs, RT-PCR diagnosis, and emergency care protocols."
+	structuredData={symptomsSchema}
+>
+	<article class="max-w-4xl mx-auto">
+		<header class="mb-6">
+			<h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
+				Nipah Virus Symptoms, Incubation &amp; Treatment Guide
+			</h1>
+			<div class="p-5 bg-cyan-50/70 border-l-4 border-cyan-600 rounded-r-xl">
+				<p class="text-sm sm:text-base text-slate-800 leading-relaxed">
+					Nipah virus (NiV) symptoms usually begin <strong>4 to 14 days</strong> after exposure with sudden fever, severe headache, muscle pain, vomiting, and sore throat. Within 24–48 hours in severe cases, illness can progress to dizziness, drowsiness, disorientation, acute encephalitis (brain inflammation), seizures, or severe respiratory distress. No licensed vaccine or specific antiviral exists; immediate supportive ICU care and isolation save lives.
+				</p>
+			</div>
+		</header>
+
+		<div class="grid md:grid-cols-2 gap-6 mb-10">
+			<section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+				<h2 class="text-lg font-bold text-slate-900 mb-3">Early Flu-Like Symptoms (Days 1–3)</h2>
+				<ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+					<li>High fever and chills</li>
+					<li>Intense frontal or generalized headache</li>
+					<li>Myalgia (muscle aches) and extreme fatigue</li>
+					<li>Sore throat, cough, and vomiting</li>
+				</ul>
+			</section>
+
+			<section class="bg-red-50 p-6 rounded-xl border border-red-200">
+				<h2 class="text-lg font-bold text-red-950 mb-3">Severe Red-Flag Signs (Emergency)</h2>
+				<ul class="space-y-2 text-sm text-red-950 list-disc pl-5">
+					<li>Drowsiness, confusion, or altered mental status</li>
+					<li>Acute encephalitis and seizures (can progress to coma in 24–48 hours)</li>
+					<li>Atypical pneumonia and acute respiratory distress syndrome (ARDS)</li>
+					<li>Seek immediate isolation and notify state health authorities</li>
+				</ul>
+			</section>
+		</div>
+
+		<section class="mb-10 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+			<div class="p-5 border-b border-slate-200 bg-slate-50">
+				<h2 class="text-xl font-bold text-slate-900">Diagnosis, Treatment &amp; Case Fatality Rate</h2>
+			</div>
+			<div class="p-6 space-y-4 text-sm text-slate-700 leading-relaxed">
+				<p>
+					<strong>Laboratory Confirmation:</strong> During the acute phase, diagnosis is confirmed via real-time RT-PCR from throat/nasal swabs, cerebrospinal fluid (CSF), urine, or blood at accredited BSL-3/BSL-4 laboratories (such as ICMR-NIV Pune in India or IEDCR in Bangladesh). Later stages use ELISA antibody detection.
+				</p>
+				<p>
+					<strong>Treatment Protocol:</strong> Because there is no approved vaccine or targeted antiviral drug, clinical management focuses on early intensive supportive care—airway protection, seizure control, fluid balance, and strict hospital infection control (negative-pressure isolation and PPE). Monoclonal antibody candidates (m102.4) and antivirals remain under clinical research.
+				</p>
+				<p>
+					<strong>Fatality Rate (CFR):</strong> According to the World Health Organization (WHO), the case fatality rate ranges from <strong>40% to 75%</strong> depending on early detection and healthcare capacity.
+				</p>
+			</div>
+		</section>
+
+		<section class="mb-8">
+			<h2 class="text-xl font-bold text-slate-900 mb-3">Self-Check Your Exposure Risk</h2>
+			<SymptomChecker client:visible />
+		</section>
+	</article>
+</Layout>

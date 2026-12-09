@@ -1,32 +1,37 @@
 ---
+export const prerender = false;
 import Layout from '../layouts/Layout.astro';
 import NewsGrid from '../components/NewsGrid';
 import NewsHeader from '../components/NewsHeader';
-import { Client } from 'pg';
+import { getNewsArticles } from '../lib/db';
 
-let articles = [];
+const articles = await getNewsArticles(50);
 
-try {
-    const client = new Client({ connectionString: import.meta.env.DATABASE_URL });
-    await client.connect();
-    // Fetch latest 50 articles
-    const res = await client.query(`
-        SELECT * FROM news_articles 
-        WHERE published_at >= '2025-11-01'
-        ORDER BY published_at DESC 
-        LIMIT 50
-    `);
-    articles = res.rows;
-    await client.end();
-} catch (e) {
-    console.error("Failed to fetch news:", e);
-}
+const newsSchema = [
+	{
+		"@context": "https://schema.org",
+		"@type": "CollectionPage",
+		name: "Nipah Virus Global News Briefing 2026",
+		url: "https://nipahtracker.online/news/",
+		description:
+			"AI-curated real-time feed of official WHO, CDC, ReliefWeb, and verified news reports on Nipah virus outbreaks.",
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Home", item: "https://nipahtracker.online/" },
+			{ "@type": "ListItem", position: 2, name: "News Briefing", item: "https://nipahtracker.online/news/" },
+		],
+	},
+];
 ---
 
-<Layout title="Nipah News Briefing | NiV-Tracker">
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <NewsHeader client:load />
-
-        <NewsGrid client:load initialArticles={articles} />
-    </main>
+<Layout
+	title="Nipah Virus Latest News & WHO Alerts 2026 | NiV-Tracker"
+	description="Latest verified 2026 Nipah virus news, WHO Disease Outbreak News, ReliefWeb sitreps, and regional health updates from India and Bangladesh."
+	structuredData={newsSchema}
+>
+	<NewsHeader client:load />
+	<NewsGrid client:load initialArticles={articles} />
 </Layout>

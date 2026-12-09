@@ -1,0 +1,50 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const privacySchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: 'Privacy Policy, Data Governance & Official Disclaimer | NiV-Tracker',
+	url: 'https://nipahtracker.online/privacy/',
+};
+---
+
+<Layout
+	title="Privacy, Data Standards & Medical Disclaimer | NiV-Tracker 2026"
+	description="How NiV-Tracker verifies public health data from WHO, MoHFW/NCDC, Kerala DHS, and IEDCR while protecting user privacy with zero personal data collection."
+	structuredData={privacySchema}
+>
+	<article class="max-w-3xl mx-auto space-y-6">
+		<header>
+			<h1 class="text-3xl font-extrabold text-slate-900 mb-2">Privacy, Data Standards &amp; Official Disclaimer</h1>
+			<p class="text-sm text-slate-600">Last updated: December 9, 2026</p>
+		</header>
+
+		<section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+			<h2 class="text-lg font-bold text-slate-900">1. Public Health &amp; Government Norm Compliance</h2>
+			<p>
+				NiV-Tracker is an independent public health surveillance dashboard. It is <strong>not</strong> an official government agency website, and it never replaces directives from India&apos;s Ministry of Health &amp; Family Welfare (MoHFW), NCDC, Kerala DHS, Telangana Health Department, IEDCR Bangladesh, US CDC, or the World Health Organization (WHO).
+			</p>
+			<p>
+				To prevent panic or misinformation, outbreak cluster counters on the homepage and map accept <strong>verified official health reports only</strong>. Social media or general news items are filtered strictly to the <a href="/news" class="text-cyan-700 font-semibold hover:underline">News Briefing</a> page and never alter official case totals.
+			</p>
+		</section>
+
+		<section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+			<h2 class="text-lg font-bold text-slate-900">2. Zero Personal Data &amp; Minimal Privacy Footprint</h2>
+			<ul class="list-disc pl-5 space-y-2">
+				<li><strong>No user accounts or PII:</strong> You can read all maps, stats, symptoms, and helplines without registering, logging in, or sharing your name, phone number, email, or location.</li>
+				<li><strong>Device-only location &amp; symptoms:</strong> The interactive <a href="/symptoms" class="text-cyan-700 font-semibold hover:underline">Symptom Checker</a> runs 100% locally in your browser; answers are never transmitted to or stored on any server.</li>
+				<li><strong>Language preference:</strong> Stored locally in your browser (<code>localStorage</code>) so your chosen language (English, Telugu, Malayalam, Bengali, Hindi) stays active across visits.</li>
+				<li><strong>Optional push alerts:</strong> If you opt in via the bell icon, only an anonymous Firebase Cloud Messaging (FCM) device token is stored so outbreak alerts can be delivered.</li>
+			</ul>
+		</section>
+
+		<section class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3 text-sm text-slate-700 leading-relaxed">
+			<h2 class="text-lg font-bold text-slate-900">3. Medical Disclaimer</h2>
+			<p>
+				Information on NiV-Tracker is for situational awareness and public education only and does not constitute medical diagnosis or treatment advice. If you experience fever, severe headache, drowsiness, or respiratory symptoms after possible exposure, contact your state health control room immediately (Telangana: 104 / 108, West Bengal: 033-2333-0180, Kerala Disha: 1056, Bangladesh IEDCR: 10655).
+			</p>
+		</section>
+	</article>
+</Layout>

@@ -11,17 +11,20 @@ export const translations = {
         },
         banner: {
             status: 'Status:',
-            active_outbreak: 'Active Outbreak',
-            subtitle: 'Monitoring confirmed Nipah virus cases globally. Authorities advise caution in affected districts.',
-            view_map: 'View Live Map'
+            active_outbreak: 'Active Outbreak Monitoring',
+            subtitle: 'Real-time Nipah virus (NiV) outbreak tracking across India, Bangladesh, and global health bulletins.',
+            view_map: 'View Live Map',
+            sync_now: 'Sync Live Feeds',
+            syncing: 'Syncing...'
         },
         news: {
             title: 'Global Briefing',
             subtitle: 'Real-time intelligence related to Nipah Virus outbreaks, curated by AI.',
             all: 'All',
             official: 'Official',
+            news_tab: 'News',
             social: 'Social',
-            refresh: 'Refresh Feed'
+            refresh: 'Sync News'
         },
         checker: {
             title: 'Symptom Checker',
@@ -62,11 +65,12 @@ export const translations = {
             suspected: 'Suspected Cases',
             active_clusters: 'Active Clusters',
             deaths: 'Total Deaths',
+            contacts_traced: 'Contacts Traced',
             last_updated: 'Last Updated',
             recent: 'Recent',
             loading: 'Loading...',
             cfr: 'CFR (Fatality Rate)',
-            historical: 'Historical'
+            historical: 'Historical 40-75%'
         },
         footer: {
             desc: 'Real-time surveillance and safety tracking for Nipah Virus (NiV) outbreaks. Not an official government source.',
@@ -93,13 +97,16 @@ export const translations = {
             status: 'അവസ്ഥ:',
             active_outbreak: 'ജാഗ്രത പാലിക്കുക',
             subtitle: 'ലോകമെമ്പാടുമുള്ള നിപ വൈറസ് കേസുകൾ നിരീക്ഷിക്കുന്നു. ജാഗ്രത പാലിക്കാൻ നിർദ്ദേശം.',
-            view_map: 'മാപ്പ് കാണുക'
+            view_map: 'മാപ്പ് കാണുക',
+            sync_now: 'തത്സമയ അപ്ഡേറ്റ്',
+            syncing: 'അപ്ഡേറ്റ് ചെയ്യുന്നു...'
         },
         news: {
             title: 'നിപ വാർത്തകൾ',
             subtitle: 'തത്സമയ വിവരങ്ങൾ AI സഹായത്തോടെ.',
             all: 'എല്ലാം',
             official: 'ഔദ്യോഗികം',
+            news_tab: 'വാർത്തകൾ',
             social: 'സോഷ്യൽ',
             refresh: 'പുതുക്കുക'
         },
@@ -142,6 +149,7 @@ export const translations = {
             suspected: 'സംശയിക്കപ്പെടുന്നവ',
             active_clusters: 'സജീവ ക്ലസ്റ്ററുകൾ',
             deaths: 'ആകെ മരണം',
+            contacts_traced: 'സമ്പർക്ക നിരീക്ഷണം',
             last_updated: 'അവസാന അപ്ഡേറ്റ്',
             recent: 'അടുത്തിടെ',
             loading: 'ലോഡ് ചെയ്യുന്നു...',
@@ -173,13 +181,16 @@ export const translations = {
             status: 'অবস্থা:',
             active_outbreak: 'সক্রিয় প্রাদুর্ভাব',
             subtitle: 'বিশ্বব্যাপী নিপাহ ভাইরাস কেস পর্যবেক্ষণ করা হচ্ছে। কর্তৃপক্ষ সতর্ক থাকার পরামর্শ দিয়েছে।',
-            view_map: 'লাইভ ম্যাপ দেখুন'
+            view_map: 'লাইভ ম্যাপ দেখুন',
+            sync_now: 'লাইভ সিঙ্ক',
+            syncing: 'সিঙ্ক হচ্ছে...'
         },
         news: {
             title: 'নিপাহ সংবাদ',
             subtitle: 'এআই-কিউরেটেড রিয়েল-টাইম আপডেট।',
             all: 'সব',
             official: 'অফিসিয়াল',
+            news_tab: 'সংবাদ',
             social: 'সোশ্যাল',
             refresh: 'রিফ্রেশ'
         },
@@ -222,6 +233,7 @@ export const translations = {
             suspected: 'সন্দেহজনক কেস',
             active_clusters: 'সক্রিয় ক্লাস্টার',
             deaths: 'মোট মৃত্যু',
+            contacts_traced: 'কন্ট্যাক্ট ট্রেসিং',
             last_updated: 'সর্বশেষ আপডেট',
             recent: 'সাম্প্রতিক',
             loading: 'লোড হচ্ছে...',
@@ -253,13 +265,16 @@ export const translations = {
             status: 'स्थिति:',
             active_outbreak: 'सक्रिय प्रकोप',
             subtitle: 'विश्व स्तर पर निपाह वायरस के मामलों की निगरानी। प्रभावित जिलों में सावधानी बरतने की सलाह।',
-            view_map: 'लाइव मैप देखें'
+            view_map: 'लाइव मैप देखें',
+            sync_now: 'लाइव सिंक',
+            syncing: 'सिंक हो रहा है...'
         },
         news: {
             title: 'निपाह समाचार',
             subtitle: 'AI द्वारा संचालित रीयल-टाइम अपडेट।',
             all: 'सभी',
             official: 'आधिकारिक',
+            news_tab: 'समाचार',
             social: 'सोशल',
             refresh: 'रिफ्रेश'
         },
@@ -302,6 +317,7 @@ export const translations = {
             suspected: 'संदिग्ध मामले',
             active_clusters: 'सक्रिय क्लस्टर',
             deaths: 'कुल मौतें',
+            contacts_traced: 'संपर्क निगरानी',
             last_updated: 'अंतिम अपडेट',
             recent: 'हाल ही में',
             loading: 'लोड हो रहा है...',
@@ -317,6 +333,90 @@ export const translations = {
             terms: 'सेवा की शर्तें',
             disclaimer: 'अस्वीकरण',
             rights: 'सर्वाधिकार सुरक्षित।'
+        }
+    },
+    te: {
+        nav: {
+            home: 'హోమ్',
+            tracker: 'ట్రాకర్',
+            news: 'వార్తలు',
+            safety: 'భద్రత',
+            about: 'వివరాలు',
+            install: 'యాప్ ఇన్‌స్టాల్',
+            share: 'షేర్ చేయండి'
+        },
+        banner: {
+            status: 'స్థితి:',
+            active_outbreak: 'క్రియాశీల పర్యవేక్షణ',
+            subtitle: 'భారతదేశం (తెలంగాణ, కేరళ, పశ్చిమ బెంగాల్) మరియు బంగ్లాదేశ్‌లో నిపా వైరస్ (NiV) కేసుల ప్రత్యక్ష పర్యవేక్షణ.',
+            view_map: 'లైవ్ మ్యాప్ చూడండి',
+            sync_now: 'లైవ్ సింక్',
+            syncing: 'సింక్ అవుతోంది...'
+        },
+        news: {
+            title: 'నిపా వార్తలు',
+            subtitle: 'WHO మరియు అధికారిక ఆరోగ్య సంస్థల తాజా నిపా వైరస్ అప్‌డేట్స్.',
+            all: 'అన్నీ',
+            official: 'అధికారికం',
+            news_tab: 'వార్తలు',
+            social: 'సోషల్',
+            refresh: 'వార్తలు సింక్ చేయండి'
+        },
+        checker: {
+            title: 'లక్షణాల తనిఖీ',
+            question_fever: 'మీకు జ్వరం ఉందా?',
+            question_headache: 'తీవ్రమైన తలనొప్పి ఉందా?',
+            question_contact: 'గబ్బిలాలు, పందులు లేదా వ్యాధిగ్రస్తులతో సంబంధం ఉందా?',
+            question_breath: 'శ్వాస తీసుకోవడంలో ఇబ్బంది ఉందా?',
+            result_high: 'అధిక ప్రమాదం: వెంటనే 104 / 108 లేదా సమీప ప్రభుత్వ ఆసుపత్రిని సంప్రదించండి.',
+            result_moderate: 'మధ్యస్థ ప్రమాదం: ఐసోలేషన్‌లో ఉండి వైద్యుడిని సంప్రదించండి.',
+            result_low: 'తక్కువ ప్రమాదం: ఆరోగ్యాన్ని గమనించండి మరియు భద్రతా నియమాలు పాటించండి.',
+            btn_yes: 'అవును',
+            btn_no: 'కాదు',
+            btn_reset: 'మళ్లీ తనిఖీ చేయండి'
+        },
+        safety: {
+            title: 'భద్రతా కేంద్రం',
+            subtitle: 'నిపా వైరస్ నివారణకు WHO మరియు NCDC అధికారిక సూచనలు.',
+            dos_title: 'చేయవలసినవి (నివారణ)',
+            donts_title: 'చేయకూడనివి (అధిక ప్రమాదం)',
+            dos: [
+                'పండ్లను బాగా కడిగి, తొక్క తీసి మాత్రమే తినండి.',
+                'తాటి/ఈత కల్లు లేదా ఖర్జూర రసాన్ని పచ్చిగా తాగకండి.',
+                'రోగులను కలిసిన తర్వాత సబ్బుతో చేతులు శుభ్రంగా కడుక్కోండి.',
+                'నియంత్రణ ప్రాంతాల్లో N95 మాస్క్ ధరించండి.'
+            ],
+            donts: [
+                'పక్షులు లేదా గబ్బిలాలు కొరికిన పండ్లను తినకండి.',
+                'శుద్ధి చేయని పచ్చి కల్లు లేదా తాటి రసం తాగకండి.',
+                'పందులు లేదా గబ్బిలాల నివాసాలకు దగ్గరగా వెళ్లకండి.'
+            ],
+            helplines: 'అత్యవసర హెల్ప్‌లైన్లు',
+            national: 'జాతీయ హెల్ప్‌లైన్',
+            kerala_sentinel: 'కేరళ దిశ',
+            wb_health: 'పశ్చిమ బెంగాల్ హెల్త్'
+        },
+        stats: {
+            confirmed: 'నిర్ధారించిన కేసులు',
+            suspected: 'అనుమానిత కేసులు',
+            active_clusters: 'క్రియాశీల క్లస్టర్లు',
+            deaths: 'మరణాలు',
+            contacts_traced: 'కాంటాక్ట్ ట్రేసింగ్',
+            last_updated: 'చివరి అప్‌డేట్',
+            recent: 'ఇటీవలి',
+            loading: 'లోడ్ అవుతోంది...',
+            cfr: 'CFR (మరణాల రేటు)',
+            historical: 'చారిత్రకం 40-75%'
+        },
+        footer: {
+            desc: 'నిపా వైరస్ (NiV) వ్యాప్తిపై రియల్-టైమ్ పర్యవేక్షణ మరియు భద్రతా సమాచారం.',
+            resources: 'వనరులు',
+            contact: 'సంప్రదించండి',
+            support: 'మద్దతు',
+            privacy: 'గోప్యతా విధానం',
+            terms: 'నిబంధనలు',
+            disclaimer: 'గమనిక',
+            rights: 'అన్ని హక్కులు ప్రత్యేకించబడినవి.'
         }
     }
 };

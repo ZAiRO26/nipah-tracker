@@ -1,9 +1,8 @@
-import { useStore } from '@nanostores/react';
-import { languageStore } from '../stores/languageStore';
+import { useLanguage } from '../stores/languageStore';
 import { translations } from '../i18n/translations';
 
 export default function NewsHeader() {
-    const language = useStore(languageStore);
+    const language = useLanguage();
     const t = translations[language].news;
 
     return (

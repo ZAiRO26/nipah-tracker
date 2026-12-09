@@ -1,109 +1,153 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import SymptomChecker from '../components/SymptomChecker';
+
+const safetySchema = [
+	{
+		"@context": "https://schema.org",
+		"@type": "MedicalWebPage",
+		name: "Nipah Virus Safety Hub, Symptoms & Prevention Guidelines",
+		url: "https://nipahtracker.online/safety/",
+		description:
+			"WHO and NCDC-aligned Nipah virus prevention Do's and Don'ts, interactive symptom checker, incubation timeline, and state emergency helplines.",
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Home", item: "https://nipahtracker.online/" },
+			{ "@type": "ListItem", position: 2, name: "Safety Hub", item: "https://nipahtracker.online/safety/" },
+		],
+	},
+];
 ---
 
-<Layout title="Safety Hub | NiV-Tracker">
-	<div class="mb-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
-        <h1 class="text-2xl font-bold text-slate-900">Safety Hub</h1>
-        <p class="text-slate-600">Official guidelines for Nipah Virus prevention (WHO/NCDC).</p>
-    </div>
+<Layout
+	title="Nipah Virus Symptoms, Prevention & Emergency Helplines | Safety Hub"
+	description="Official Nipah virus (NiV) safety guidelines: early symptoms, interactive symptom checker, palm sap/fruit precautions, and Telangana, West Bengal, Kerala & Bangladesh helplines."
+	structuredData={safetySchema}
+>
+	<div class="mb-8">
+		<h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Safety Hub &amp; Symptom Triage</h1>
+		<p class="text-slate-600 mt-1">Evidence-based Nipah virus prevention guidelines (WHO / NCDC / Kerala DHS) and regional emergency contacts.</p>
+	</div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
-        <div class="space-y-6">
-            <section>
-                 <div class="bg-emerald-50 rounded-xl p-8 border border-emerald-100">
-                    <h2 class="text-2xl font-bold text-emerald-900 mb-6 flex items-center">
-                        <span class="bg-emerald-200 text-emerald-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">✓</span>
-                        Do's (Prevention)
-                    </h2>
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <span class="text-emerald-500 mr-2 font-bold">•</span>
-                            <span class="text-emerald-900"><strong>Wash fruits thoroughly</strong> and peel them before consuming.</span>
-                        </li>
-                         <li class="flex items-start">
-                            <span class="text-emerald-500 mr-2 font-bold">•</span>
-                            <span class="text-emerald-900"><strong>Boil Date Palm Juice</strong> freshly collected before drinking.</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-emerald-500 mr-2 font-bold">•</span>
-                            <span class="text-emerald-900">Wash hands with soap and water after visiting sick persons.</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-emerald-500 mr-2 font-bold">•</span>
-                            <span class="text-emerald-900">Wear N95 masks if entering containment zones.</span>
-                        </li>
-                    </ul>
-                </div>
-            </section>
+	<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+		<div class="space-y-6">
+			<section class="bg-emerald-50 rounded-xl p-6 sm:p-7 border border-emerald-200">
+				<h2 class="text-xl font-bold text-emerald-950 mb-4 flex items-center gap-3">
+					<span class="bg-emerald-200 text-emerald-900 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold" aria-hidden="true">✓</span>
+					Do&apos;s (Prevention)
+				</h2>
+				<ul class="space-y-3 text-sm sm:text-base text-emerald-950">
+					<li class="flex items-start gap-2.5">
+						<span class="text-emerald-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>Wash and peel fruits thoroughly</strong> before eating; inspect carefully for animal bites.</span>
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="text-emerald-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>Boil freshly collected date palm juice</strong> before drinking (heat inactivates NiV).</span>
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="text-emerald-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>Wash hands with soap and water</strong> after caring for or visiting sick individuals.</span>
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="text-emerald-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>Wear N95 masks and gloves</strong> when entering isolation or containment zones.</span>
+					</li>
+				</ul>
+			</section>
 
-            <section>
-                <div class="bg-red-50 rounded-xl p-8 border border-red-100">
-                    <h2 class="text-2xl font-bold text-red-900 mb-6 flex items-center">
-                        <span class="bg-red-200 text-red-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">✕</span>
-                        Don'ts (High Risk)
-                    </h2>
-                    <ul class="space-y-4">
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2 font-bold">•</span>
-                            <span class="text-red-900"><strong>DO NOT eat fruits</strong> with bite marks (bird/bat bites).</span>
-                        </li>
-                        <li class="flex items-start">
-                            <span class="text-red-500 mr-2 font-bold">•</span>
-                            <span class="text-red-900"><strong>DO NOT drink raw</strong> Date Palm Sap (Toddy) in endemic areas.</span>
-                        </li>
-                         <li class="flex items-start">
-                            <span class="text-red-500 mr-2 font-bold">•</span>
-                            <span class="text-red-900">Avoid direct contact with pigs or bat roosting areas.</span>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-        </div>
+			<section class="bg-red-50 rounded-xl p-6 sm:p-7 border border-red-200">
+				<h2 class="text-xl font-bold text-red-950 mb-4 flex items-center gap-3">
+					<span class="bg-red-200 text-red-900 rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold" aria-hidden="true">✕</span>
+					Don&apos;ts (High-Risk Exposure)
+				</h2>
+				<ul class="space-y-3 text-sm sm:text-base text-red-950">
+					<li class="flex items-start gap-2.5">
+						<span class="text-red-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>DO NOT eat fallen fruits</strong> or produce showing bird or bat bite marks.</span>
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="text-red-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>DO NOT drink raw date palm sap or palm toddy</strong> in outbreak or endemic areas.</span>
+					</li>
+					<li class="flex items-start gap-2.5">
+						<span class="text-red-700 font-bold" aria-hidden="true">•</span>
+						<span><strong>Avoid direct contact with sick pigs</strong>, bat roosting trees, and contaminated wells.</span>
+					</li>
+				</ul>
+			</section>
 
-        <div>
-             <div class="sticky top-24">
-                <h2 class="text-xl font-bold text-slate-900 mb-4">Symptom Checker</h2>
-                <SymptomChecker client:visible />
+			<section class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+				<h2 class="text-lg font-bold text-slate-900 mb-3">Incubation &amp; Clinical Progression</h2>
+				<div class="space-y-3 text-sm">
+					<div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+						<strong class="text-slate-900">Days 4–14 (Incubation):</strong>
+						<span class="text-slate-600"> Typical asymptomatic window after exposure (rarely up to 45 days).</span>
+					</div>
+					<div class="p-3 rounded-lg bg-amber-50 border border-amber-200">
+						<strong class="text-amber-950">Early Stage (Days 1–3 of Illness):</strong>
+						<span class="text-amber-900"> High fever, severe headache, muscle pain (myalgia), vomiting, sore throat.</span>
+					</div>
+					<div class="p-3 rounded-lg bg-red-50 border border-red-200">
+						<strong class="text-red-950">Severe Stage (Seek Urgent ICU Care):</strong>
+						<span class="text-red-900"> Dizziness, drowsiness, altered consciousness, acute encephalitis, seizures, or atypical pneumonia / respiratory distress.</span>
+					</div>
+				</div>
+			</section>
+		</div>
 
-                <div class="mt-8 p-6 bg-slate-100 rounded-xl border border-slate-200">
-                <div class="mt-8 p-6 bg-slate-100 rounded-xl border border-slate-200">
-                    <h3 class="font-bold text-slate-900 mb-4 flex items-center gap-2">
-                        <span class="text-xl">☎️</span> Emergency Helplines
-                    </h3>
-                    
-                    <div class="space-y-4 text-sm">
-                        <div class="p-3 bg-white rounded-lg border border-slate-200">
-                            <span class="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-1">West Bengal (Crisis Line)</span>
-                            <div class="flex flex-col gap-1">
-                                <a href="tel:03323330180" class="font-bold text-blue-600 hover:underline flex items-center gap-2">
-                                    033-2333-0180
-                                </a>
-                                <a href="tel:9874708858" class="font-bold text-blue-600 hover:underline flex items-center gap-2">
-                                    98747-08858
-                                </a>
-                            </div>
-                        </div>
+		<div>
+			<div class="lg:sticky lg:top-24 space-y-6">
+				<div>
+					<h2 class="text-xl font-bold text-slate-900 mb-3">Interactive Symptom Checker</h2>
+					<SymptomChecker client:visible />
+				</div>
 
-                        <div class="p-3 bg-white rounded-lg border border-slate-200">
-                            <span class="block text-xs uppercase tracking-wider text-slate-500 font-bold mb-1">Kerala (Disha/Control Room)</span>
-                            <div class="flex flex-col gap-1">
-                                <a href="tel:1056" class="font-bold text-blue-600 hover:underline flex items-center gap-2">
-                                    1056 <span class="text-slate-400 font-normal text-xs">(Kerala Only)</span>
-                                </a>
-                                <a href="tel:04952381000" class="font-bold text-blue-600 hover:underline flex items-center gap-2">
-                                    0495-2381000 <span class="text-slate-400 font-normal text-xs">(Kozhikode)</span>
-                                </a>
-                            </div>
-                        </div>
+				<section id="helplines" class="p-6 bg-white rounded-xl border border-slate-200 shadow-sm">
+					<h2 class="font-bold text-slate-900 text-lg mb-4">Emergency Health Helplines</h2>
 
-                        <div class="mt-2 text-xs text-slate-500 bg-yellow-50 p-2 rounded border border-yellow-100">
-                            <strong>Note on 104:</strong> The '104' helpline route varies by state. In Delhi, it may connect to utility services. For Nipah queries, use the specific numbers above.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+					<div class="space-y-3 text-sm">
+						<div class="p-3.5 bg-red-50/60 rounded-lg border border-red-200">
+							<span class="block text-xs uppercase tracking-wider text-red-800 font-bold mb-1">Telangana (Jagtial / State Control)</span>
+							<div class="flex flex-wrap gap-4">
+								<a href="tel:104" class="font-bold text-cyan-800 hover:underline">104 <span class="text-xs font-normal text-slate-600">(State Health Helpline)</span></a>
+								<a href="tel:108" class="font-bold text-cyan-800 hover:underline">108 <span class="text-xs font-normal text-slate-600">(Emergency Ambulance)</span></a>
+							</div>
+						</div>
+
+						<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+							<span class="block text-xs uppercase tracking-wider text-slate-600 font-bold mb-1">West Bengal (Crisis Line)</span>
+							<div class="flex flex-wrap gap-4">
+								<a href="tel:03323330180" class="font-bold text-cyan-800 hover:underline">033-2333-0180</a>
+								<a href="tel:9874708858" class="font-bold text-cyan-800 hover:underline">98747-08858</a>
+							</div>
+						</div>
+
+						<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+							<span class="block text-xs uppercase tracking-wider text-slate-600 font-bold mb-1">Kerala (Disha / Kozhikode Control Room)</span>
+							<div class="flex flex-wrap gap-4">
+								<a href="tel:1056" class="font-bold text-cyan-800 hover:underline">1056 <span class="text-xs font-normal text-slate-600">(Kerala Disha)</span></a>
+								<a href="tel:04952381000" class="font-bold text-cyan-800 hover:underline">0495-2381000 <span class="text-xs font-normal text-slate-600">(Kozhikode)</span></a>
+							</div>
+						</div>
+
+						<div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200">
+							<span class="block text-xs uppercase tracking-wider text-slate-600 font-bold mb-1">Bangladesh (IEDCR Surveillance)</span>
+							<div class="flex flex-wrap gap-4">
+								<a href="tel:10655" class="font-bold text-cyan-800 hover:underline">10655 <span class="text-xs font-normal text-slate-600">(IEDCR Hotline)</span></a>
+								<a href="tel:+8801944333222" class="font-bold text-cyan-800 hover:underline">+880 1944-333222</a>
+							</div>
+						</div>
+
+						<p class="text-xs text-slate-600 bg-amber-50 p-3 rounded-lg border border-amber-200">
+							<strong>Note:</strong> The 104 health helpline routing varies by Indian state. Always use state-specific control room numbers when available or 108 for urgent ambulance transfer.
+						</p>
+					</div>
+				</section>
+			</div>
+		</div>
+	</div>
 </Layout>

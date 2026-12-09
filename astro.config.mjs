@@ -9,7 +9,23 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://nipahtracker.online',
-  integrations: [react(), sitemap()],
+  integrations: [
+    react(),
+    sitemap({
+      customPages: [
+        'https://nipahtracker.online/outbreaks/india/',
+        'https://nipahtracker.online/outbreaks/telangana/',
+        'https://nipahtracker.online/outbreaks/kerala/',
+        'https://nipahtracker.online/outbreaks/west-bengal/',
+        'https://nipahtracker.online/outbreaks/bangladesh/',
+        'https://nipahtracker.online/privacy/',
+      ],
+      serialize(item) {
+        item.lastmod = new Date().toISOString();
+        return item;
+      },
+    }),
+  ],
   output: 'server',
 
   vite: {
@@ -43,13 +59,13 @@ export default defineConfig({
             {
               // Cache Safety and About pages for offline access
               urlPattern: ({ url }) => {
-                return url.pathname.startsWith('/safety') || url.pathname.startsWith('/about');
+                return url.pathname.startsWith('/safety') || url.pathname.startsWith('/about') || url.pathname.startsWith('/symptoms');
               },
               handler: 'StaleWhileRevalidate',
               options: {
                 cacheName: 'safety-content',
                 expiration: {
-                  maxEntries: 10,
+                  maxEntries: 15,
                   maxAgeSeconds: 60 * 60 * 24 * 30 // 30 Days
                 }
               }

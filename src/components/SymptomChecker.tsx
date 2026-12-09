@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { useStore } from '@nanostores/react';
-import { languageStore } from '../stores/languageStore';
+import { useLanguage } from '../stores/languageStore';
 import { translations } from '../i18n/translations';
 
 export default function SymptomChecker() {
-    const language = useStore(languageStore);
+    const language = useLanguage();
     const t = translations[language].checker;
 
     const [step, setStep] = useState(0);

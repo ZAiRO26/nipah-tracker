@@ -1,14 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
-import { useStore } from '@nanostores/react';
-import { languageStore, setLanguage, type Language } from '../stores/languageStore';
+import { useLanguage, setLanguage, type Language } from '../stores/languageStore';
 
 export default function LanguageSelector() {
-    const language = useStore(languageStore);
+    const language = useLanguage();
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
     const languages: { code: Language; label: string }[] = [
         { code: 'en', label: 'English' },
+        { code: 'te', label: 'తెలుగు' },
         { code: 'ml', label: 'മലയാളം' },
         { code: 'bn', label: 'বাংলা' },
         { code: 'hi', label: 'हिन्दी' },

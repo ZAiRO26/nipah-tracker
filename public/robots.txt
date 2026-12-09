@@ -1,11 +1,39 @@
+# Crawler & AI Search Access Policy for nipahtracker.online
 User-agent: *
 Allow: /
-Sitemap: https://nipahtracker.online/sitemap-index.xml
+Allow: /llms.txt
+Allow: /llms-full.txt
+
+# Search & AI Citation Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-User-agent: Google-Extended
+User-agent: ClaudeBot
 Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# Aggressive non-citation scrapers
+User-agent: Bytespider
+Disallow: /
+
+Sitemap: https://nipahtracker.online/sitemap-index.xml

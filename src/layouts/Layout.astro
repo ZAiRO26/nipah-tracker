@@ -5,14 +5,56 @@ import Footer from "../components/Footer";
 
 interface Props {
 	title?: string;
+	description?: string;
+	structuredData?: Record<string, any> | Array<Record<string, any>>;
+	ogType?: string;
 }
 
-const { title } = Astro.props;
+const {
+	title,
+	description,
+	structuredData,
+	ogType = "website",
+} = Astro.props;
 
-// SEO Variables (Restoring your high-ranking keywords)
-const defaultTitle = "Nipah Virus Tracker 2026 (NiV) | Real-Time India & Global Map";
-const pageTitle = title ? `${title} | Nipah Virus Tracker 2026 (NiV)` : defaultTitle;
-const seoDescription = "Live 2026 Nipah Virus (NiV) outbreak tracker. Real-time map of confirmed cases in West Bengal, India, and globally. Official data from WHO & NCDC. Offline-ready safety guide.";
+const defaultTitle = "Nipah Virus Tracker 2026 (NiV) | Live Outbreak Map, Cases & WHO Data";
+const pageTitle = title
+	? title.includes("Nipah") || title.includes("NiV")
+		? title
+		: `${title} | Nipah Virus Tracker 2026 (NiV)`
+	: defaultTitle;
+
+const seoDescription =
+	description ||
+	"Live 2026 Nipah Virus (NiV) outbreak tracker and safety hub. Real-time case counts, interactive map of India (Telangana, Kerala, West Bengal) and Bangladesh, WHO DON & NCDC alerts.";
+
+const canonicalUrl = new URL(Astro.url.pathname, "https://nipahtracker.online").toString();
+
+const baseSchemas: Array<Record<string, any>> = [
+	{
+		"@context": "https://schema.org",
+		"@type": "WebSite",
+		name: "Nipah Virus Tracker 2026",
+		alternateName: ["NiV-Tracker", "NipahTracker.online"],
+		url: "https://nipahtracker.online",
+		description: seoDescription,
+		inLanguage: ["en", "ml", "bn", "hi"],
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: "Krinok Technologies",
+		url: "https://nipahtracker.online",
+		logo: "https://nipahtracker.online/favicon.svg",
+	},
+];
+
+const extraSchemas = Array.isArray(structuredData)
+	? structuredData
+	: structuredData
+	? [structuredData]
+	: [];
+const allSchemas = [...baseSchemas, ...extraSchemas];
 ---
 
 <!doctype html>
@@ -23,10 +65,39 @@ const seoDescription = "Live 2026 Nipah Virus (NiV) outbreak tracker. Real-time 
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="generator" content={Astro.generator} />
 
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans:wght@400;500;700&display=swap"
+			rel="stylesheet"
+		/>
+
 		<title>{pageTitle}</title>
 		<meta name="title" content={pageTitle} />
 		<meta name="description" content={seoDescription} />
-		<link rel="canonical" href={Astro.url} />
+		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="alternate" type="text/plain" title="AI Agent Context (llms.txt)" href="/llms.txt" />
+		<link rel="alternate" type="application/rss+xml" title="NiV-Tracker 2026 RSS Feed" href="/rss.xml" />
+
+		{allSchemas.map((schema) => (
+			<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+		))}
+
+		<meta property="og:type" content={ogType} />
+		<meta property="og:site_name" content="Nipah Virus Tracker 2026" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:title" content={pageTitle} />
+		<meta property="og:description" content={seoDescription} />
+		<meta property="og:image" content="https://nipahtracker.online/og-image.png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalUrl} />
+		<meta property="twitter:title" content={pageTitle} />
+		<meta property="twitter:description" content={seoDescription} />
+		<meta property="twitter:image" content="https://nipahtracker.online/og-image.png" />
 
 		<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-X94T6M1W3K"></script>
 		<script is:inline>
@@ -35,74 +106,53 @@ const seoDescription = "Live 2026 Nipah Virus (NiV) outbreak tracker. Real-time 
 			gtag('js', new Date());
 			gtag('config', 'G-X94T6M1W3K', { send_page_view: false });
 		</script>
-
-		<script type="application/ld+json" is:inline>
-			{
-				"@context": "https://schema.org",
-				"@type": "WebSite",
-				"name": "Nipah Virus Tracker 2026",
-				"url": "https://nipahtracker.online",
-				"description": "Real-time AI-powered tracker for the 2026 Nipah Virus outbreak. Live maps, case counts, and safety guidelines from WHO/NCDC.",
-				"author": {
-					"@type": "Organization",
-					"name": "NiV-Tracker Initiative"
-				}
-			}
-		</script>
-
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={Astro.url} />
-		<meta property="og:title" content={pageTitle} />
-		<meta property="og:description" content={seoDescription} />
-		<meta property="og:image" content="/favicon.svg" />
-
-		<meta property="twitter:card" content="summary" />
-		<meta property="twitter:url" content={Astro.url} />
-		<meta property="twitter:title" content={pageTitle} />
-		<meta property="twitter:description" content={seoDescription} />
-		<meta property="twitter:image" content="/favicon.svg" />
-
-		<meta name="robots" content="index, follow" />
 	</head>
 
 	<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-sans">
-		<header class="bg-white shadow-sm sticky top-0 z-50">
+		<a
+			href="#main-content"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-cyan-700 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+		>
+			Skip to content
+		</a>
+
+		<header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-50">
 			<Navbar client:load />
 		</header>
 
-		<main class="flex-grow max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+		<main id="main-content" class="flex-grow max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
 			<slot />
 		</main>
 
 		<Footer client:load />
 
-		<nav class="md:hidden fixed bottom-0 w-full bg-white border-t border-gray-200 flex justify-around py-2 text-xs font-medium text-gray-500 pb-safe z-50">
-			<a href="/" class="flex flex-col items-center justify-center gap-1 hover:text-red-600 min-h-[44px] min-w-[64px]">
+		<nav aria-label="Mobile Navigation" class="md:hidden fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-slate-200 flex justify-around py-1.5 text-xs font-semibold text-slate-600 z-50">
+			<a href="/" class="flex flex-col items-center justify-center gap-1 hover:text-cyan-700 min-h-[44px] min-w-[60px]">
 				<span>Home</span>
 			</a>
-			<a href="/tracker" class="flex flex-col items-center justify-center gap-1 hover:text-red-600 min-h-[44px] min-w-[64px]">
+			<a href="/tracker" class="flex flex-col items-center justify-center gap-1 hover:text-cyan-700 min-h-[44px] min-w-[60px]">
 				<span>Tracker</span>
 			</a>
-			<a href="/news" class="flex flex-col items-center justify-center gap-1 hover:text-red-600 min-h-[44px] min-w-[64px]">
+			<a href="/news" class="flex flex-col items-center justify-center gap-1 hover:text-cyan-700 min-h-[44px] min-w-[60px]">
 				<span>News</span>
 			</a>
-			<a href="/safety" class="flex flex-col items-center justify-center gap-1 hover:text-red-600 min-h-[44px] min-w-[64px]">
+			<a href="/safety" class="flex flex-col items-center justify-center gap-1 hover:text-cyan-700 min-h-[44px] min-w-[60px]">
 				<span>Safety</span>
 			</a>
-			<a href="/about" class="flex flex-col items-center justify-center gap-1 hover:text-red-600 min-h-[44px] min-w-[64px]">
+			<a href="/about" class="flex flex-col items-center justify-center gap-1 hover:text-cyan-700 min-h-[44px] min-w-[60px]">
 				<span>About</span>
 			</a>
 		</nav>
 
-	<script is:inline>
-		document.addEventListener('astro:page-load', function() {
-			if (typeof gtag !== 'undefined') {
-				gtag('event', 'page_view', {
-					page_title: document.title,
-					page_location: window.location.href
-				});
-			}
-		});
-	</script>
+		<script is:inline>
+			document.addEventListener('astro:page-load', function() {
+				if (typeof gtag !== 'undefined') {
+					gtag('event', 'page_view', {
+						page_title: document.title,
+						page_location: window.location.href
+					});
+				}
+			});
+		</script>
 	</body>
 </html>
