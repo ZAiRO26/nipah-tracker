@@ -1,7 +1,7 @@
 # Project Status: NiV-Tracker
 
-Updated: 2026-12-09 (Ready to Push — Dynamic Severity & AI Briefs Committed)
-Commit Baseline: `main` (`https://github.com/ZAiRO26/nipah-tracker.git`) — ready for `git push origin main`
+Updated: 2026-12-09 (IndexNow Key & Auto-Ping Committed)
+Commit Baseline: `main` (`https://github.com/ZAiRO26/nipah-tracker.git`) — ready to push & run `npx tsx scripts/submit_indexnow.ts`
 Live Localhost Preview: `http://localhost:4321` (running)
 Production Domain: `https://nipahtracker.online`
 

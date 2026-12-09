@@ -5,6 +5,7 @@ import { geocodeLocation } from './geocoder';
 import { cleanSourceName } from './db';
 import { callGroqJson } from './groq';
 import { refreshAllSituationBriefs } from './briefs';
+import { submitIndexNow } from './indexnow';
 
 const parser = new Parser({ timeout: 10000 });
 const NIPAH_KEYWORD_RE = /\b(nipah|niv|henipavirus|pteropus|date palm sap|palm toddy)\b/i;
@@ -290,6 +291,11 @@ export async function runLiveIngestion(): Promise<IngestionSummary> {
                     }
                     // 3. Recompute severity & synthesize updated global/regional briefs automatically
         summary.briefsUpdated = await refreshAllSituationBriefs(db, groq);
+
+        // 4. Ping IndexNow (Bing / ChatGPT Search / Copilot) whenever fresh updates land
+        if (summary.outbreaksSaved > 0 || summary.newsSaved > 0) {
+            await submitIndexNow().catch(() => {});
+        }
     } catch (err: any) {
                     // Graceful fallback: item already passed strict NIPAH_KEYWORD_RE pre-filter
                     summary.errors.push(`News LLM fallback used: ${err?.message || 'unknown'}`);
@@ -377,12 +383,22 @@ export async function runLiveIngestion(): Promise<IngestionSummary> {
                 }
                 // 3. Recompute severity & synthesize updated global/regional briefs automatically
         summary.briefsUpdated = await refreshAllSituationBriefs(db, groq);
+
+        // 4. Ping IndexNow (Bing / ChatGPT Search / Copilot) whenever fresh updates land
+        if (summary.outbreaksSaved > 0 || summary.newsSaved > 0) {
+            await submitIndexNow().catch(() => {});
+        }
     } catch (err: any) {
                 summary.errors.push(`Outbreak LLM error: ${err?.message || 'unknown'}`);
             }
         }
         // 3. Recompute severity & synthesize updated global/regional briefs automatically
         summary.briefsUpdated = await refreshAllSituationBriefs(db, groq);
+
+        // 4. Ping IndexNow (Bing / ChatGPT Search / Copilot) whenever fresh updates land
+        if (summary.outbreaksSaved > 0 || summary.newsSaved > 0) {
+            await submitIndexNow().catch(() => {});
+        }
     } catch (err: any) {
         summary.errors.push(err?.message || 'Database connection failed');
     } finally {
