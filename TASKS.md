@@ -8,9 +8,10 @@
 - [x] Add security headers (`middleware.ts` + `netlify.toml`), API validation/sanitization, and `/privacy` page
 - [x] Add regional SEO pages (`/outbreaks/india`, `/telangana`, `/kerala`, `/west-bengal`, `/bangladesh`), `/symptoms`, `/rss.xml`, `/api/v1/nipah-2026.json`, `/llms.txt`, `og-image.png`, and Telugu (`te`)
 - [x] Fix post-hydration `languageStore.ts` sync; verify `tsc --noEmit` and `npm run build`
+- [x] Build autonomous dynamic severity engine & AI-synthesized global/regional `situation_briefs` (`002_dynamic_briefs.sql`, `briefs.ts`, 3-min client auto-polling)
 
 ## Open / Production Launch Checklist (Requires User Action / Approval)
-- [x] **Commit & Deploy**: Committed and pushed to `origin/main` to trigger Netlify production build & scheduled cron activation.
+- [ ] **Commit & Push**: Commit dynamic-brief updates and run `git push origin main` in an interactive terminal (GitHub credential prompt blocked background push).
 - [ ] **Netlify Env Check**: Confirm `DATABASE_URL` and `GROQ_API_KEY` are set in Netlify Environment Variables.
 - [ ] **Search Console & Bing**: Submit `https://nipahtracker.online/sitemap-index.xml` in Google Search Console and Bing Webmaster Tools.
 - [ ] **Optional Server-Side FCM Dispatch**: Add `firebase-admin` push dispatch in `src/lib/ingestion.ts` (needs `FIREBASE_SERVICE_ACCOUNT`).

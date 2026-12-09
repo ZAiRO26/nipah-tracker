@@ -37,6 +37,20 @@ export interface NewsArticle {
     confidence_score: number;
 }
 
+export type SeverityLevel = 'CRITICAL' | 'HIGH' | 'MODERATE' | 'WATCH' | 'LOW';
+
+export interface SituationBrief {
+    region_slug: string;
+    severity_level: SeverityLevel;
+    risk_badge: string;
+    headline: string;
+    hero_summary: string;
+    situation_brief: string;
+    citizen_focus_text: string;
+    advisories: string[];
+    updated_at: string;
+}
+
 export interface Stats {
     totalCases: number;
     suspectedCases: number;

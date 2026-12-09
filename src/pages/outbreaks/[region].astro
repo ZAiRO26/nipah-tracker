@@ -2,7 +2,7 @@
 export const prerender = false;
 import Layout from '../../layouts/Layout.astro';
 import { REGION_CONFIGS } from '../../data/regions';
-import { getActiveOutbreakEvents, getNewsArticles } from '../../lib/db';
+import { getActiveOutbreakEvents, getNewsArticles, getSituationBrief } from '../../lib/db';
 
 const slug = (Astro.params.region || '').toLowerCase();
 const region = REGION_CONFIGS[slug];
@@ -19,6 +19,7 @@ const matchesRegion = (text: string) => {
 };
 
 const regionalEvents = allEvents.filter((e) => matchesRegion(`${e.location} ${e.country || ''} ${e.raw_snippet}`));
+const regionalBrief = await getSituationBrief(slug, regionalEvents);
 const regionalNews = allNews
     .filter((n) => matchesRegion(`${n.title} ${n.summary}`))
     .slice(0, 9);
@@ -35,8 +36,8 @@ const schemas = [
         '@type': 'MedicalWebPage',
         name: region.headline,
         url: pageUrl,
-        dateModified: regionalEvents[0]?.date || new Date().toISOString(),
-        description: region.description,
+        dateModified: regionalBrief.updated_at || regionalEvents[0]?.date || new Date().toISOString(),
+        description: regionalBrief.hero_summary || region.description,
         spatialCoverage: region.name,
     },
     {
@@ -61,9 +62,14 @@ const schemas = [
     </nav>
 
     <header class="mb-6">
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3">{region.headline}</h1>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 border border-cyan-200 text-cyan-900 text-xs font-bold uppercase tracking-wider mb-3">
+            <span>Severity: {regionalBrief.severity_level}</span>
+            <span aria-hidden="true">·</span>
+            <span>{regionalBrief.risk_badge}</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 mb-3">{regionalBrief.headline || region.headline}</h1>
         <div class="p-5 bg-cyan-50/70 border-l-4 border-cyan-600 rounded-r-xl">
-            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">{region.quickAnswer}</p>
+            <p class="text-sm sm:text-base text-slate-800 leading-relaxed">{regionalBrief.situation_brief || region.quickAnswer}</p>
         </div>
     </header>
 
@@ -136,7 +142,7 @@ const schemas = [
             <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
                 <h2 class="text-base font-bold text-slate-900 mb-2">Public Health Advisories</h2>
                 <ul class="space-y-2 text-xs text-slate-700 list-disc pl-4">
-                    {region.advisories.map((adv) => <li>{adv}</li>)}
+                    {(regionalBrief.advisories?.length ? regionalBrief.advisories : region.advisories).map((adv) => <li>{adv}</li>)}
                 </ul>
                 <p class="text-xs text-slate-500 mt-3 pt-3 border-t border-slate-100">{region.historicalNotes}</p>
             </section>

@@ -1,24 +1,20 @@
 # Project Status: NiV-Tracker
 
-Updated: 2026-12-09 (Pre-Commit & Production Push to origin/main)
-Baseline Commit: Pushing new release on `main` (`https://github.com/ZAiRO26/nipah-tracker.git`)
+Updated: 2026-12-09 (Ready to Push — Dynamic Severity & AI Briefs Committed)
+Commit Baseline: `main` (`https://github.com/ZAiRO26/nipah-tracker.git`) — ready for `git push origin main`
 Live Localhost Preview: `http://localhost:4321` (running)
 Production Domain: `https://nipahtracker.online`
 
 ## Current State
-- **2D / 3D Interactive Map on Home & `/tracker` (`src/components/MapView.tsx`)**:
-  - Migrated to `maplibre-gl` (`^6.21.0`) with `/maplibre-gl-worker.mjs` in `public/`, OpenStreetMap raster tiles, WebGL **3D Globe** + **2D Map** toggle, **Focus India** / **Global View** controls, layer toggles, 2026 timeline filters, cluster brief drawer, and WebGL fallback.
-  - Embedded directly on `/` (`index.astro`) alongside a plain-language 3-step citizen guide.
-- **Branding, Security, Privacy & Government-Norm Compliance**:
-  - Updated footer and JSON-LD `Organization`/`publisher`/`creator` metadata to **Krinok Technologies**; removed `contact@nipahtracker.online` and the visible `AI / Machine Index (llms.txt)` footer link (while preserving `/llms.txt` + `<link rel="alternate">` in `<head>` for crawlers).
-  - Added security headers (`src/middleware.ts` + `netlify.toml`), official-only `outbreak_events` ingestion gate (`src/lib/ingestion.ts`), strict `/api/subscribe` validation, sanitized `/api/refresh`, and `/privacy`.
-- **Groq & Live Official Health Feeds**:
-  - Updated `src/lib/ingestion.ts` and `scripts/verify-ingestion.ts` to active Groq models (`openai/gpt-oss-20b` -> `openai/gpt-oss-120b` -> `qwen/qwen3.8-27b` + dynamic `groq.models.list()` auto-discovery fallback).
-  - Connected verified HTTP-200 official feeds: **WHO DON JSON API** (`/api/hubs/diseaseoutbreaknews`), **WHO Newsroom RSS**, **PIB India (MoHFW/GoI) RSS**, **ECDC RSS**, **CIDRAP `/rss.xml`**, **US CDC RSS**, and **NIH PubMed E-utilities JSON API** (plus optional `RELIEFWEB_APPNAME`), alongside Google News & `r/GlobalHealth` for `/news`. Verified `11` sources checked, `356` curated news articles, `6` official outbreak events.
-- **i18n & SEO/GEO**:
-  - Added hydration-safe `useLanguage()` hook (`src/stores/languageStore.ts`) supporting `en`, `te` (Telugu), `ml`, `bn`, `hi`.
-  - Added regional hubs (`/outbreaks/india`, `/telangana`, `/kerala`, `/west-bengal`, `/bangladesh`), `/symptoms`, `/rss.xml`, `/api/v1/nipah-2026.json`, `/llms.txt`, `/llms-full.txt`, `public/og-image.png`, and `sitemap-0.xml` (12 URLs with `lastmod`).
+- **Autonomous Dynamic Severity & AI Brief Engine (`src/lib/briefs.ts`, `002_dynamic_briefs.sql`)**:
+  - Added `situation_briefs` table storing live severity (`CRITICAL`, `HIGH`, `MODERATE`, `WATCH`, `LOW`), risk badge, headline, hero summary, situation brief, citizen focus guidance, and advisories for `global`, `india`, `telangana`, `kerala`, `west-bengal`, and `bangladesh`.
+  - Every `runLiveIngestion()` cycle (30-min/2-hr Netlify crons or `/api/refresh`) recomputes epidemiological severity from cluster recency/counts/spread and synthesizes grounded plain-language briefs via Groq (`openai/gpt-oss-20b` + auto-discovery fallback) with deterministic DB fallback.
+  - Wired live `situation_briefs` into `StatusBanner.tsx` (severity-reactive colors + 3-min client auto-polling), `DynamicSituationSection.tsx`, `index.astro`, `outbreaks/[region].astro`, `/api/events`, `/api/refresh`, `/llms.txt`, and `/llms-full.txt`.
+- **2D / 3D Globe Map, Security & Multi-Source Official Feeds**:
+  - `MapView.tsx` (`maplibre-gl` 3D Globe / 2D Map + OSM tiles) embedded on `/` and `/tracker`.
+  - Official-gated feeds: WHO DON JSON API, WHO Newsroom RSS, PIB India (GoI) RSS, ECDC RSS, CIDRAP `/rss.xml`, US CDC RSS, and NIH PubMed JSON API.
+  - Security headers (`middleware.ts`, `netlify.toml`), `/privacy`, Krinok Technologies attribution, hydration-safe 5-language `useLanguage()` (`en`, `te`, `ml`, `bn`, `hi`), `og-image.png`, `/rss.xml`, `/api/v1/nipah-2026.json`, `/llms.txt`.
 
 ## Immediate Next Steps
-- Approve `git commit` & `git push` to `origin/main` so Netlify deploys the site and restarts the 30-min / 2-hr scheduled curation crons.
-- Confirm `DATABASE_URL` and `GROQ_API_KEY` on Netlify, and submit `https://nipahtracker.online/sitemap-index.xml` to Google Search Console & Bing Webmaster Tools.
+- Commit the new dynamic-brief changes and run `git push origin main` in an interactive terminal (previous background push waited on GitHub credential prompt).
+- Verify `DATABASE_URL` and `GROQ_API_KEY` on Netlify and submit `https://nipahtracker.online/sitemap-index.xml` in Google Search Console & Bing Webmaster Tools.

@@ -1,26 +1,91 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLanguage } from '../stores/languageStore';
 import { translations } from '../i18n/translations';
+import type { SeverityLevel, SituationBrief } from '../types';
 import LiveClock from './LiveClock';
 
 interface StatusBannerProps {
     lastUpdatedIso?: string;
+    initialBrief: SituationBrief;
 }
 
-export default function StatusBanner({ lastUpdatedIso }: StatusBannerProps) {
+const SEVERITY_STYLES: Record<SeverityLevel, { sectionBg: string; badge: string; dot: string; accent: string }> = {
+    CRITICAL: {
+        sectionBg: 'from-red-50 via-white to-red-100/70 border-red-300',
+        badge: 'bg-red-100 border-red-300 text-red-950',
+        dot: 'bg-red-600',
+        accent: 'text-red-700',
+    },
+    HIGH: {
+        sectionBg: 'from-white via-red-50/40 to-amber-50/50 border-red-200',
+        badge: 'bg-red-50 border-red-200 text-red-900',
+        dot: 'bg-red-600',
+        accent: 'text-red-700',
+    },
+    MODERATE: {
+        sectionBg: 'from-white via-amber-50/40 to-cyan-50/40 border-amber-200',
+        badge: 'bg-amber-50 border-amber-300 text-amber-900',
+        dot: 'bg-amber-600',
+        accent: 'text-amber-700',
+    },
+    WATCH: {
+        sectionBg: 'from-white via-cyan-50/50 to-slate-50 border-cyan-200',
+        badge: 'bg-cyan-50 border-cyan-200 text-cyan-900',
+        dot: 'bg-cyan-600',
+        accent: 'text-cyan-800',
+    },
+    LOW: {
+        sectionBg: 'from-white via-emerald-50/40 to-cyan-50/30 border-emerald-200',
+        badge: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+        dot: 'bg-emerald-600',
+        accent: 'text-emerald-700',
+    },
+};
+
+export default function StatusBanner({ lastUpdatedIso, initialBrief }: StatusBannerProps) {
     const language = useLanguage();
     const t = translations[language].banner;
+    const [brief, setBrief] = useState<SituationBrief>(initialBrief);
+    const [latestIso, setLatestIso] = useState<string | undefined>(lastUpdatedIso);
     const [syncing, setSyncing] = useState(false);
     const [syncMessage, setSyncMessage] = useState<string | null>(null);
 
-    const formattedDbDate = lastUpdatedIso
-        ? new Date(lastUpdatedIso).toLocaleDateString('en-GB', {
+    useEffect(() => {
+        const onRefresh = (e: Event) => {
+            const detail = (e as CustomEvent).detail;
+            if (detail?.brief) setBrief(detail.brief);
+            if (detail?.stats?.lastUpdated) setLatestIso(detail.stats.lastUpdated);
+        };
+        window.addEventListener('niv-data-updated', onRefresh);
+
+        // Auto-poll live data every 3 minutes so open tabs stay synchronized with the scheduled agent
+        const interval = setInterval(async () => {
+            try {
+                const res = await fetch('/api/events');
+                if (!res.ok) return;
+                const data = await res.json();
+                window.dispatchEvent(new CustomEvent('niv-data-updated', { detail: data }));
+            } catch {
+                // Silent background retry next cycle
+            }
+        }, 180_000);
+
+        return () => {
+            window.removeEventListener('niv-data-updated', onRefresh);
+            clearInterval(interval);
+        };
+    }, []);
+
+    const style = SEVERITY_STYLES[brief.severity_level] || SEVERITY_STYLES.MODERATE;
+
+    const formattedDbDate = latestIso
+        ? new Date(latestIso).toLocaleDateString('en-GB', {
               timeZone: 'UTC',
               day: '2-digit',
               month: 'short',
               year: 'numeric',
           })
-        : 'Dec 2026';
+        : 'Recent';
 
     const handleSync = async () => {
         setSyncing(true);
@@ -48,12 +113,12 @@ export default function StatusBanner({ lastUpdatedIso }: StatusBannerProps) {
     return (
         <section
             aria-label="Outbreak Alert Summary"
-            className="mb-6 p-5 sm:p-8 rounded-2xl bg-gradient-to-br from-white via-cyan-50/40 to-red-50/50 border border-slate-200 shadow-sm relative overflow-hidden"
+            className={`mb-6 p-5 sm:p-8 rounded-2xl bg-gradient-to-br border shadow-sm relative overflow-hidden ${style.sectionBg}`}
         >
             <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-800 text-xs font-bold uppercase tracking-wider">
-                    <span className="w-2 h-2 bg-red-600 rounded-full animate-pulse" aria-hidden="true"></span>
-                    <span>WHO Sub-National Risk: Moderate (South Asia)</span>
+                <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-bold uppercase tracking-wider ${style.badge}`}>
+                    <span className={`w-2 h-2 rounded-full animate-pulse ${style.dot}`} aria-hidden="true"></span>
+                    <span>{brief.severity_level} · {brief.risk_badge}</span>
                 </div>
                 <div className="flex items-center gap-2">
                     <span className="text-xs font-medium text-slate-600 bg-white/90 border border-slate-200 px-2.5 py-1 rounded-full">
@@ -66,14 +131,12 @@ export default function StatusBanner({ lastUpdatedIso }: StatusBannerProps) {
             <div className="max-w-3xl">
                 <h1 className="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
                     {t.status}{' '}
-                    <span className="text-red-700">{t.active_outbreak}</span>
+                    <span className={style.accent}>
+                        {language === 'en' ? brief.headline : t.active_outbreak}
+                    </span>
                 </h1>
                 <p className="text-slate-700 text-sm sm:text-base leading-relaxed mb-5">
-                    {t.subtitle} Active containment and contact tracing are underway in{' '}
-                    <strong className="text-slate-900">Jagtial, Telangana (Dec 2026)</strong>, following 2026 clusters in{' '}
-                    <strong className="text-slate-900">Kozhikode, Kerala</strong>,{' '}
-                    <strong className="text-slate-900">Barasat, West Bengal</strong>, and{' '}
-                    <strong className="text-slate-900">Rajshahi, Bangladesh</strong>.
+                    {language === 'en' ? brief.hero_summary : t.subtitle}
                 </p>
 
                 <div className="flex flex-wrap items-center gap-3">

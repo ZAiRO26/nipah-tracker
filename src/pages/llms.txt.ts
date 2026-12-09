@@ -1,18 +1,19 @@
 import type { APIRoute } from 'astro';
-import { computeStats, getActiveOutbreakEvents } from '../lib/db';
+import { computeStats, getActiveOutbreakEvents, getSituationBrief } from '../lib/db';
 
 export const prerender = false;
 
 export const GET: APIRoute = async () => {
     const events = await getActiveOutbreakEvents(20);
     const stats = computeStats(events);
+    const brief = await getSituationBrief('global', events);
 
     const lines = [
         '# Nipah Virus Tracker 2026 (NiV-Tracker)',
         '',
-        '> Real-time Nipah virus (NiV) outbreak surveillance tracker, interactive map, news aggregator, and WHO/NCDC safety hub at https://nipahtracker.online.',
+        `> ${brief.hero_summary}`,
         '',
-        `## Live 2026 Snapshot (Updated ${stats.lastUpdated})`,
+        `## Live 2026 Snapshot (Severity: ${brief.severity_level} | Updated ${brief.updated_at})`,
         `- Confirmed Cases (2026): ${stats.totalCases}`,
         `- Suspected / Under Review: ${stats.suspectedCases}`,
         `- Fatalities (Confirmed + Linked): ${stats.totalDeaths}`,

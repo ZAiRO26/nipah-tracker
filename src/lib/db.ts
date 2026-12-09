@@ -1,6 +1,8 @@
 import { Client } from 'pg';
-import type { NewsArticle, OutbreakEvent, Stats } from '../types';
+import type { NewsArticle, OutbreakEvent, SituationBrief, Stats } from '../types';
 import { resolveKnownLocation } from './geocoder';
+import { buildDeterministicBrief } from './briefs';
+import { REGION_CONFIGS } from '../data/regions';
 
 function getDatabaseUrl(): string | undefined {
     return import.meta.env?.DATABASE_URL || process.env.DATABASE_URL;
@@ -149,6 +151,35 @@ function normalizeCategory(category: string | null | undefined): string {
     const trimmed = category.trim();
     if (trimmed === 'Official' || trimmed === 'News' || trimmed === 'Social') return trimmed;
     return 'News';
+}
+
+/**
+ * Fetch live synthesized situation brief for a region ('global', 'india', 'telangana', etc.),
+ * falling back cleanly to deterministic synthesis from live outbreak events.
+ */
+export async function getSituationBrief(
+    slug: string,
+    fallbackEvents: OutbreakEvent[] = []
+): Promise<SituationBrief> {
+    const regionLabel = slug === 'global' ? 'Global (India & Bangladesh)' : REGION_CONFIGS[slug]?.name || slug;
+    const fallback = buildDeterministicBrief(slug, regionLabel, fallbackEvents);
+
+    return withDbClient(async (client) => {
+        const res = await client.query('SELECT * FROM situation_briefs WHERE region_slug = $1 LIMIT 1', [slug]);
+        if (!res.rows || res.rows.length === 0) return fallback;
+        const row = res.rows[0];
+        return {
+            region_slug: row.region_slug,
+            severity_level: row.severity_level,
+            risk_badge: row.risk_badge,
+            headline: row.headline,
+            hero_summary: row.hero_summary,
+            situation_brief: row.situation_brief,
+            citizen_focus_text: row.citizen_focus_text,
+            advisories: Array.isArray(row.advisories) ? row.advisories : fallback.advisories,
+            updated_at: row.updated_at ? new Date(row.updated_at).toISOString() : new Date().toISOString(),
+        };
+    }, fallback);
 }
 
 /**
